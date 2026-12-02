@@ -15,18 +15,24 @@ Three rotating discs show hours, minutes and seconds. Each disc turns behind a s
 
 ## Components
 
-* ESP32 DevKit V1 (ESP32 WROOM 32), 1: main controller for timekeeping, motors and sensors
-* DS3231 RTC module, 1: keeps accurate time
-* CR2032 or LIR2032 coin cell, 1: backup power for the RTC
-* 28BYJ48 5V stepper motor with ULN2003 driver board, 3: one each for hours, minutes and seconds
-* A3144 hall effect sensor, 3: finds the zero position of each disc
-* Neodymium magnet 3 x 2 mm, 3: reference point for the hall sensors
-* 10k ohm resistor, 3: pull ups for the hall sensor outputs
-* 5V 2A DC power supply, 1: powers the clock and motors
-* DC barrel jack socket, 1: power input
-* 100 uF electrolytic capacitor, 1: steadies the 5V supply
-* Perfboard 5 x 7 cm, 1: mounts and connects the electronics
-* Dupont jumper wires, 1 set: connections between parts
+* ESP32 DevKit V1 (ESP32 WROOM 32), 1: Main controller for timekeeping motors and sensors
+* DS3231 RTC module, 1: Keeps accurate time
+* CR2032 or LIR2032 coin cell, 1: Backup power for the RTC
+* 28BYJ48 5V stepper motor with ULN2003 driver board, 3: Drives the hours minutes and seconds discs
+* A3144 hall effect sensor, 3: Finds the zero position of each disc
+* Neodymium magnet 3 x 2 mm, 3: Reference point for each hall sensor
+* 10k ohm resistor, 3: Pull up for each hall sensor output
+* 5V 2A DC power supply, 1: Powers the clock and motors
+* DC barrel jack socket, 1: Power input
+* 100 uF electrolytic capacitor, 1: Steadies the 5V supply
+* Perfboard 5 x 7 cm, 1: Mounts and connects the electronics
+* Dupont jumper wires (1 set), 1: Connections between parts
+* PLA filament (per kg), 0.25: Printed housing discs and plates
+* Printed disc labels (adhesive paper), 1: Tick marks and numbers on each disc
+* M3 x 60 mm screws, 4: Clamp the housing stack together
+* M3 nuts, 10: Four for the long screws and six for the motor screws
+* M3 x 8 mm screws, 8: Mount the motors with two spare
+* Double sided foam tape, 1: Holds the boards inside the housing
 
 The full list with prices is in BOM.csv.
 
@@ -87,12 +93,9 @@ BOM.csv lists every part with quantity, price per unit in USD and purpose. The e
 7. Upload bringup_test.ino and open the Serial Monitor at 115200 baud. Send i to check the clock chip, h to check the hall sensors, 1, 2 or 3 to turn a motor, and p1, p2 or p3 to measure the hall trigger point.
 8. Upload kinetic_clock.ino. Send T HH MM SS to set the time and H to home the discs.
 
-## Status
-
-The CAD and code are drafts. They have not yet been printed or tested on hardware.
 
 ## Credits
 
 * RTClib by Adafruit
 * Arduino core for the ESP32 by Espressif
-* An AI assistant (Claude) helped draft the CAD, code and documentation
+* An AI assistant (Claude) helped draft the documentation
